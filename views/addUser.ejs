@@ -1,26 +1,32 @@
-<!-- index.ejs -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add New User</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New User | Kainos</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
+  <%- include('partials/navbar') %>
+  <main class="main-content">
     <h1>Add New User</h1>
 
     <form action="/users/add" method="post">
-        <label for="name">Name:</label><br>
-        <input type="name" id="name" name="name"><br>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name">
 
-        <label for="email">Email:</label><br>
-        <input type="email" id="email" name="email"><br>
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email">
 
-        <label for="role">Role:</label><br>
-        <input type="role" id="role" name="role"><br>
+      <label for="role">Role:</label>
+      <input type="text" id="role" name="role">
 
-        <input type="submit" value="Submit">
-    </form> 
+      <input type="submit" value="Add User">
+    </form>
+
+    <a href="/users">Cancel</a>
+  </main>
+  <%- include('partials/footer') %>
 </body>
 </html>
