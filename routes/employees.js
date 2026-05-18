@@ -46,6 +46,9 @@ router.post('/add', (req, res) => {
     role: role
   });
 
+  res.redirect('/employees');
+});
+
 router.get('/delete/:employeeNumber', (req, res) => {
   const employees = employeeService.getEmployees();
   const employee = employees.find(
