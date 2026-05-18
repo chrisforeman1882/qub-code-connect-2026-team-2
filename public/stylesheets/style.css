@@ -153,6 +153,41 @@ a:hover {
   text-decoration: underline;
 }
 
+/* ── Textarea ── */
+textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  margin-bottom: 1.25rem;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #003878;
+  box-shadow: 0 0 0 3px rgba(0, 56, 120, 0.12);
+}
+
+/* ── Form actions ── */
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.btn-cancel {
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.btn-cancel:hover {
+  color: #374151;
+}
+
 /* ── Forms ── */
 form {
   background: #ffffff;
