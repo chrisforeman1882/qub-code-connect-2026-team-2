@@ -1,21 +1,39 @@
-<!-- index.ejs -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delete User</title>
+    <title>Delete Employee</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Delete User</h1>
+    <h1>Delete Employee</h1>
+
+    <p>You are about to permanently delete the following employee:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><%= user.name %></td>
+                <td><%= user.email %></td>
+                <td><%= user.role %></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Warning:</strong> This action cannot be undone.</p>
 
     <form action="/users/delete/<%= user.id %>" method="post">
-        <h3>
-            Are you sure you want to delete <%= user.name %>?
-        </h3>
+        <input type="submit" value="Confirm Delete">
+    </form>
 
-        <input type="submit" value="Submit">
-    </form> 
+    <a href="/users">Cancel</a>
 </body>
 </html>
