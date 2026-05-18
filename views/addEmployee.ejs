@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Employee</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <h1>Add New Employee</h1>
+
+    <% if (errors && errors.length > 0) { %>
+        <ul>
+            <% errors.forEach(error => { %>
+                <li><%= error %></li>
+            <% }); %>
+        </ul>
+    <% } %>
+
+    <form action="/employees/add" method="post">
+        <label for="employeeNumber">Employee Number:</label><br>
+        <input type="number" id="employeeNumber" name="employeeNumber" value="<%= formData.employeeNumber || '' %>"><br>
+
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" value="<%= formData.name || '' %>"><br>
+
+        <label for="address">Address:</label><br>
+        <input type="text" id="address" name="address" value="<%= formData.address || '' %>"><br>
+
+        <label for="salary">Salary (£):</label><br>
+        <input type="number" id="salary" name="salary" value="<%= formData.salary || '' %>"><br>
+
+        <label for="role">Role:</label><br>
+        <input type="text" id="role" name="role" value="<%= formData.role || '' %>"><br>
+
+        <input type="submit" value="Add Employee">
+    </form>
+
+    <a href="/employees">Back to Employee List</a>
+</body>
+</html>
