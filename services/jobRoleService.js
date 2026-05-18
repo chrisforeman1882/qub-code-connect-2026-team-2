@@ -2,7 +2,7 @@ const fs = require('fs');
 
 class JobRoleService {
     constructor() {
-        this.filePath = 'jobRoles.json';
+        this.filePath = 'jobRole.json';
     }
 
     readRoles() {
