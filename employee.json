@@ -12,5 +12,12 @@
     "address": "34 University Street, Belfast, BT7 1FY",
     "salary": 67000,
     "role": "Senior Consultant"
+  },
+  {
+    "employeeNumber": 3,
+    "name": "Carol Hughes",
+    "address": "7 Lisburn Road, Belfast, BT9 7AA",
+    "salary": 80000,
+    "role": "Delivery Manager"
   }
 ]
