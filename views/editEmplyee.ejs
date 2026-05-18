@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Employee</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Update Employee</h1>
+
+    <form action="/employees/edit/<%= employee.employeeNumber %>" method="POST">
+        
+        Employee Number:<br>
+        <input type="text" value="<%= employee.employeeNumber %>" readonly style="background-color: #f0f0f0; color: #666; cursor: not-allowed;"><br>
+
+        Name:<br>
+        <input type="text" name="name" value="<%= employee.name %>" required><br>
+
+        Address:<br>
+        <input type="text" name="address" value="<%= employee.address %>" required><br>
+
+        Salary:<br>
+        <input type="number" name="salary" value="<%= employee.salary %>" required><br>
+
+        Role:<br>
+        <input type="text" name="role" value="<%= employee.role %>" required><br>
+
+        <input type="submit" value="Submit" style="margin-top: 10px;">
+    </form>
+</body>
+</html>
