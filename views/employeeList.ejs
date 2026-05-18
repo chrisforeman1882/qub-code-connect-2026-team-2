@@ -31,6 +31,11 @@
                         <td><%= employee.address %></td>
                         <td>£<%= employee.salary.toLocaleString() %></td>
                         <td><%= employee.role %></td>
+                        <td><a href="/employees/edit/<%= employee.employeeNumber %>" class="btn-edit">Edit</a></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
                          <td><a href="/employees/delete/<%= employee.employeeNumber %>">Delete</a></td>
                         <td><a href="/employees/edit/<%= employee.employeeNumber %>" class="btn-edit">Edit</a></td>
                     </tr>
@@ -83,8 +88,12 @@
             </tbody>
         </table>
     <% } else { %>
-      <p>No employees found.</p>
+        <p>No employees found.</p>
     <% } %>
+
+    <form action="/employees/add" method="get">
+        <input type="submit" value="Add New Employee">
+    </form>
   </main>
   <%- include('partials/footer') %>
 </body>
