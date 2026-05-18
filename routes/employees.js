@@ -9,9 +9,17 @@ router.get('/', (req, res) => {
   res.render('employeeList', { employees: employees });
 });
 
+router.get('/delete/:employeeNumber', (req, res) => {
+  const employees = employeeService.getEmployees();
+  const employee = employees.find(
+    (e) => e.employeeNumber === parseInt(req.params.employeeNumber)
+  );
+  if (!employee) return res.redirect('/employees');
+  res.render('deleteEmployee', { employee: employee });
+});
+
 router.post('/delete/:employeeNumber', (req, res) => {
-  const { employeeNumber } = req.params;
-  employeeService.deleteEmployee(employeeNumber);
+  employeeService.deleteEmployee(req.params.employeeNumber);
   res.redirect('/employees');
 });
 
