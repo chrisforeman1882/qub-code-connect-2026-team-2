@@ -33,9 +33,6 @@ class EmployeeService {
         this.writeEmployees(employees);
         return newEmployee;
     }
-  constructor() {
-    this.filePath = 'employee.json';
-  }
 
   getEmployees() {
     try {
