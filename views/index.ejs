@@ -20,6 +20,13 @@
         <p>View and manage employee records.</p>
         <a href="/employees">View Employees</a>
       </div>
+      <% if (!locals.user) { %>
+      <div class="card">
+        <h3>Login</h3>
+        <p>Sign in to access the portal.</p>
+        <a href="/login">Login</a>
+      </div>
+      <% } %>
     </div>
   </main>
   <%- include('partials/footer') %>
