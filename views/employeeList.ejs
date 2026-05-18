@@ -13,6 +13,29 @@
     <h1>Employee List</h1>
 
     <% if (employees && employees.length > 0) { %>
+        <table>
+            <thead>
+                <tr>
+                    <th>Employee Number</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Salary</th>
+                    <th>Role</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% employees.forEach(employee => { %>
+                    <tr>
+                        <td><%= employee.employeeNumber %></td>
+                        <td><%= employee.name %></td>
+                        <td><%= employee.address %></td>
+                        <td>£<%= employee.salary.toLocaleString() %></td>
+                        <td><%= employee.role %></td>
+                         <td><a href="/employees/delete/<%= employee.employeeNumber %>">Delete</a></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
       <table>
         <thead>
           <tr>
