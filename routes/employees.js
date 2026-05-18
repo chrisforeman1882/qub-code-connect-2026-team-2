@@ -9,4 +9,10 @@ router.get('/', (req, res) => {
   res.render('employeeList', { employees: employees });
 });
 
+router.post('/delete/:employeeNumber', (req, res) => {
+  const { employeeNumber } = req.params;
+  employeeService.deleteEmployee(employeeNumber);
+  res.redirect('/employees');
+});
+
 module.exports = router;
