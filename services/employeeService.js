@@ -14,25 +14,30 @@ class EmployeeService {
             return [];
         }
     }
+  
 
-    writeEmployees(employees) {
-        try {
-            fs.writeFileSync(this.filePath, JSON.stringify(employees, null, 2), 'utf8');
-        } catch (err) {
-            console.error('Error writing employees:', err);
-        }
+  writeEmployees(employees) {
+    try {
+      fs.writeFileSync(
+        this.filePath,
+        JSON.stringify(employees, null, 2),
+        'utf8'
+      );
+    } catch (err) {
+      console.error('Error writing employees:', err);
     }
+  }
 
-    getEmployees() {
-        return this.readEmployees();
-    }
+  getEmployees() {
+    return this.readEmployees();
+  }
 
-    createEmployee(newEmployee) {
-        const employees = this.readEmployees();
-        employees.push(newEmployee);
-        this.writeEmployees(employees);
-        return newEmployee;
-    }
+  createEmployee(newEmployee) {
+    const employees = this.readEmployees();
+    employees.push(newEmployee);
+    this.writeEmployees(employees);
+    return newEmployee;
+  }
 
     deleteEmployee(employeeNumber) {
         const employees = this.readEmployees();
