@@ -4,20 +4,23 @@ var router = express.Router();
 const EmployeeService = require('../services/employeeService');
 const employeeService = new EmployeeService();
 
+// List all employees
 router.get('/', (req, res) => {
   const employees = employeeService.getEmployees();
   res.render('employeeList', { employees: employees });
 });
 
+// Add employee form
 router.get('/add', (req, res) => {
   res.render('addEmployee', { errors: [], formData: {} });
 });
 
+// Add employee submit
 router.post('/add', (req, res) => {
-  const { employeeNumber, name, address, salary, role } = req.body;
+  const { name, address, salary, role } = req.body;
   const errors = [];
 
-  if (!employeeNumber || !name || !address || !salary || !role) {
+  if (!name || !address || !salary || !role) {
     errors.push('All fields are required.');
   }
 
@@ -25,19 +28,11 @@ router.post('/add', (req, res) => {
     errors.push('Salary must be a positive number.');
   }
 
-  if (employeeNumber) {
-    const existing = employeeService.getEmployees();
-    if (existing.find(e => e.employeeNumber === Number(employeeNumber))) {
-      errors.push('Employee number ' + employeeNumber + ' is already in use.');
-    }
-  }
-
   if (errors.length > 0) {
     return res.render('addEmployee', { errors: errors, formData: req.body });
   }
 
   employeeService.createEmployee({
-    employeeNumber: Number(employeeNumber),
     name: name,
     address: address,
     salary: Number(salary),
@@ -47,6 +42,7 @@ router.post('/add', (req, res) => {
   res.redirect('/employees');
 });
 
+// Delete employee form
 router.get('/delete/:employeeNumber', (req, res) => {
   const employees = employeeService.getEmployees();
   const employee = employees.find(
@@ -56,6 +52,7 @@ router.get('/delete/:employeeNumber', (req, res) => {
   res.render('deleteEmployee', { employee: employee });
 });
 
+// Delete employee submit
 router.post('/delete/:employeeNumber', (req, res) => {
   employeeService.deleteEmployee(req.params.employeeNumber);
   res.redirect('/employees');

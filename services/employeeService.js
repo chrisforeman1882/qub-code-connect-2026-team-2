@@ -2,7 +2,7 @@ const fs = require('fs');
 
 class EmployeeService {
     constructor() {
-        this.filePath = 'employee.json';
+        this.filePath = "employee.json";
     }
 
     readEmployees() {
@@ -29,6 +29,9 @@ class EmployeeService {
 
     createEmployee(newEmployee) {
         const employees = this.readEmployees();
+        newEmployee.employeeNumber = employees.length
+            ? employees[employees.length - 1].employeeNumber + 1
+            : 1;
         employees.push(newEmployee);
         this.writeEmployees(employees);
         return newEmployee;
