@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Job Roles | Kainos</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <main class="main-content">
+    <h1>Job Roles</h1>
+    <% if (roles && roles.length > 0) { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Level</th>
+            <th>Capability</th>
+            <th>Description</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% roles.forEach(role => { %>
+            <tr>
+              <td><%= role.name %></td>
+              <td><%= role.level %></td>
+              <td><%= role.capability %></td>
+              <td><%= role.description %></td>
+              <td><a href="/job-roles/edit/<%= role.id %>">Edit</a></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <p>No job roles found.</p>
+    <% } %>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

@@ -9,12 +9,10 @@ router.get('/', (req, res) => {
   res.render('employeeList', { employees: employees });
 });
 
-// Add employee form
 router.get('/add', (req, res) => {
   res.render('addEmployee', { errors: [], formData: {} });
 });
 
-// Add employee submit
 router.post('/add', (req, res) => {
   const { employeeNumber, name, address, salary, role } = req.body;
   const errors = [];
@@ -45,6 +43,9 @@ router.post('/add', (req, res) => {
     salary: Number(salary),
     role: role
   });
+
+  res.redirect('/employees');
+});
 
 router.get('/delete/:employeeNumber', (req, res) => {
   const employees = employeeService.getEmployees();
