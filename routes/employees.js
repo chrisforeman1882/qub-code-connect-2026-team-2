@@ -9,55 +9,35 @@ router.get('/', (req, res) => {
   res.render('employeeList', { employees: employees });
 });
 
-router.get('/add', (req, res) => {
-  res.render('addEmployee', { errors: [], formData: {} });
-});
 
-router.post('/add', (req, res) => {
-  const { employeeNumber, name, address, salary, role } = req.body;
-  const errors = [];
+// 1. GET Route: Fetch specific employee details and render pre-populated edit form
+router.get('/edit/:id', (req, res) => {
+  const employeeId = req.params.id;
+  const employee = employeeService.getEmployeeById(employeeId);
 
-  if (!employeeNumber || !name || !address || !salary || !role) {
-    errors.push('All fields are required.');
+  if (!employee) {
+    return res.status(404).send('Employee not found');
   }
 
-  if (salary && Number(salary) <= 0) {
-    errors.push('Salary must be a positive number.');
-  }
-
-  if (employeeNumber) {
-    const existing = employeeService.getEmployees();
-    if (existing.find(e => e.employeeNumber === Number(employeeNumber))) {
-      errors.push('Employee number ' + employeeNumber + ' is already in use.');
-    }
-  }
-
-  if (errors.length > 0) {
-    return res.render('addEmployee', { errors: errors, formData: req.body });
-  }
-
-  employeeService.createEmployee({
-    employeeNumber: Number(employeeNumber),
-    name: name,
-    address: address,
-    salary: Number(salary),
-    role: role
+  // Renders your edit form view and passes the employee object data to it
+  res.render('editEmployee', {
+    title: 'Edit Employee',
+    employee: employee
   });
-
-  res.redirect('/employees');
 });
 
-router.get('/delete/:employeeNumber', (req, res) => {
-  const employees = employeeService.getEmployees();
-  const employee = employees.find(
-    (e) => e.employeeNumber === parseInt(req.params.employeeNumber)
-  );
-  if (!employee) return res.redirect('/employees');
-  res.render('deleteEmployee', { employee: employee });
-});
+// 2. POST Route: Process form submission to update employee details in employee.json
+router.post('/edit/:id', (req, res) => {
+  const employeeId = req.params.id;
 
-router.post('/delete/:employeeNumber', (req, res) => {
-  employeeService.deleteEmployee(req.params.employeeNumber);
+  // Passes the ID from the URL and form data from req.body to your service layer
+  const success = employeeService.updateEmployee(employeeId, req.body);
+
+  if (!success) {
+    return res.status(404).send('Failed to update employee. Employee not found.');
+  }
+
+  // Redirect back to your employee list view after saving changes successfully
   res.redirect('/employees');
 });
 

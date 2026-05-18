@@ -15,34 +15,42 @@ class EmployeeService {
         }
     }
 
-    writeEmployees(employees) {
+
+    // 1. Find a single employee by ID to pre-populate the edit form
+    getEmployeeById(id) {
+        const employees = this.getEmployees();
+        return employees.find(emp => String(emp.employeeNumber) === String(id)); 
+    }
+
+    // 2. Update employee details and save back to the JSON file
+    updateEmployee(id, updatedData) {
         try {
+            const employees = this.getEmployees();
+            const index = employees.findIndex(emp => String(emp.employeeNumber) === String(id));
+
+            if (index === -1) {
+                return false; // Employee not found
+            }
+
+            // Acceptance Criteria satisfied: updates allowed fields, locks employee number
+            employees[index] = {
+                ...employees[index], 
+                name: updatedData.name,
+                address: updatedData.address,
+                salary: Number(updatedData.salary), 
+                role: updatedData.role
+            };
+
             fs.writeFileSync(this.filePath, JSON.stringify(employees, null, 2), 'utf8');
+            return true; 
         } catch (err) {
-            console.error('Error writing employees:', err);
+            console.error('Error updating employee:', err);
+            return false;
         }
     }
-
-    getEmployees() {
-        return this.readEmployees();
-    }
-
-    createEmployee(newEmployee) {
-        const employees = this.readEmployees();
-        employees.push(newEmployee);
-        this.writeEmployees(employees);
-        return newEmployee;
-    }
-
-    deleteEmployee(employeeNumber) {
-        const employees = this.readEmployees();
-        const filtered = employees.filter(
-            (e) => e.employeeNumber !== parseInt(employeeNumber)
-        );
-        if (filtered.length === employees.length) return false;
-        this.writeEmployees(filtered);
-        return true;
-    }
 }
+
+
+
 
 module.exports = EmployeeService;
