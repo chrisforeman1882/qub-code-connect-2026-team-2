@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Software Engineer",
+    "level": "Associate",
+    "capability": "Software Engineering",
+    "description": "Designs, develops, and maintains software systems following best practices and Kainos engineering standards."
+  },
+  {
+    "id": 2,
+    "name": "Senior Software Engineer",
+    "level": "Senior",
+    "capability": "Software Engineering",
+    "description": "Leads technical delivery, mentors junior engineers, and contributes to architectural decisions."
+  },
+  {
+    "id": 3,
+    "name": "Delivery Manager",
+    "level": "Manager",
+    "capability": "Delivery Management",
+    "description": "Responsible for the end-to-end delivery of projects, managing risk, stakeholders, and team performance."
+  },
+  {
+    "id": 4,
+    "name": "Business Analyst",
+    "level": "Associate",
+    "capability": "Business Analysis",
+    "description": "Works with stakeholders to gather, analyse, and document business requirements."
+  }
+]
