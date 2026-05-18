@@ -1,11 +1,27 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title><%= title %></title>
-    <link rel='stylesheet' href='/stylesheets/style.css' />
-  </head>
-  <body>
-    <h1><%= title %></h1>
-    <p>Welcome to <%= title %></p>
-  </body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Connect | Kainos</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <main class="main-content">
+    <div class="hero">
+      <h2>Welcome to Code Connect</h2>
+      <p>Kainos internal employee management platform.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Employees</h3>
+        <p>View and manage employee records.</p>
+        <a href="/employees">View Employees</a>
+      </div>
+    </div>
+  </main>
+  <%- include('partials/footer') %>
+</body>
 </html>

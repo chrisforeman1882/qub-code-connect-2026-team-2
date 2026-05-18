@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Employee List</title>
-    <link rel="stylesheet" href="/stylesheets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee List | Kainos</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
+  <%- include('partials/navbar') %>
+  <main class="main-content">
     <h1>Employee List</h1>
 
     <% if (employees && employees.length > 0) { %>
@@ -28,6 +31,7 @@
                         <td><%= employee.address %></td>
                         <td>£<%= employee.salary.toLocaleString() %></td>
                         <td><%= employee.role %></td>
+                         <td><a href="/employees/delete/<%= employee.employeeNumber %>">Delete</a></td>
                     </tr>
                 <% }); %>
             </tbody>
@@ -39,5 +43,32 @@
     <form action="/employees/add" method="get">
         <input type="submit" value="Add New Employee">
     </form>
+      <table>
+        <thead>
+          <tr>
+            <th>Employee Number</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Salary</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% employees.forEach(employee => { %>
+            <tr>
+              <td><%= employee.employeeNumber %></td>
+              <td><%= employee.name %></td>
+              <td><%= employee.address %></td>
+              <td>£<%= employee.salary.toLocaleString() %></td>
+              <td><%= employee.role %></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <p>No employees found.</p>
+    <% } %>
+  </main>
+  <%- include('partials/footer') %>
 </body>
 </html>

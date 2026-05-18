@@ -4,7 +4,6 @@ var router = express.Router();
 const EmployeeService = require('../services/employeeService');
 const employeeService = new EmployeeService();
 
-// List all employees
 router.get('/', (req, res) => {
   const employees = employeeService.getEmployees();
   res.render('employeeList', { employees: employees });
@@ -47,6 +46,17 @@ router.post('/add', (req, res) => {
     role: role
   });
 
+router.get('/delete/:employeeNumber', (req, res) => {
+  const employees = employeeService.getEmployees();
+  const employee = employees.find(
+    (e) => e.employeeNumber === parseInt(req.params.employeeNumber)
+  );
+  if (!employee) return res.redirect('/employees');
+  res.render('deleteEmployee', { employee: employee });
+});
+
+router.post('/delete/:employeeNumber', (req, res) => {
+  employeeService.deleteEmployee(req.params.employeeNumber);
   res.redirect('/employees');
 });
 
