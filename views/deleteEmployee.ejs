@@ -3,10 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Delete Employee</title>
-    <link rel="stylesheet" href="/style.css" />
+    <title>Delete Employee | Kainos</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/stylesheets/style.css" />
   </head>
   <body>
+    <%- include('partials/navbar') %>
+    <main class="main-content">
     <h1>Delete Employee</h1>
 
     <p>You are about to permanently delete the following employee:</p>
@@ -42,5 +45,7 @@
     </form>
 
     <a href="/employees">Cancel</a>
+    </main>
+    <%- include('partials/footer') %>
   </body>
 </html>
