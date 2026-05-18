@@ -28,6 +28,7 @@
                         <td><%= employee.address %></td>
                         <td>£<%= employee.salary.toLocaleString() %></td>
                         <td><%= employee.role %></td>
+                         <td><a href="/employees/delete/<%= employee.employeeNumber %>">Delete</a></td>
                     </tr>
                 <% }); %>
             </tbody>
