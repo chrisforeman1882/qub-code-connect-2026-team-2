@@ -36,6 +36,7 @@
                 <% }); %>
             </tbody>
         </table>
+<<<<<<< HEAD
     <% } else { %>
         <p>No employees found.</p>
     <% } %>
@@ -65,9 +66,15 @@
           <% }); %>
         </tbody>
       </table>
+=======
+>>>>>>> main
     <% } else { %>
-      <p>No employees found.</p>
+        <p>No employees found.</p>
     <% } %>
+
+    <form action="/employees/add" method="get">
+        <input type="submit" value="Add New Employee">
+    </form>
   </main>
   <%- include('partials/footer') %>
 </body>
