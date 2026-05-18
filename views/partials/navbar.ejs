@@ -7,5 +7,15 @@
       <li><a href="/">Home</a></li>
       <li><a href="/employees">Employees</a></li>
     </ul>
+    <div class="navbar-auth">
+      <% if (locals.user) { %>
+        <span class="navbar-user">Logged in as <strong><%= user.email %></strong></span>
+        <form action="/logout" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-outline">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/login" class="btn btn-outline">Login</a>
+      <% } %>
+    </div>
   </div>
 </nav>
