@@ -1,8 +1,8 @@
-const fs = require('fs');
+﻿const fs = require('fs');
 
 class AuthService {
     constructor() {
-        this.filePath = 'auth.json';
+        this.filePath = 'users.json';
     }
 
     readUsers() {
