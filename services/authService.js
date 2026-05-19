@@ -22,7 +22,7 @@ class AuthService {
         const users = this.readUsers();
         const user = users.find(u => u.email === email);
         if (!user || user.password !== password) return null;
-        return { id: user.id, email: user.email };
+        return { id: user.id, email: user.email, accessRole: user.accessRole || 'user' };
     }
 
     register(email, password) {
@@ -32,11 +32,12 @@ class AuthService {
             id: users.length ? users[users.length - 1].id + 1 : 1,
             email,
             password,
+            accessRole: 'user',
             createdAt: new Date().toISOString()
         };
         users.push(newUser);
         this.writeUsers(users);
-        return { id: newUser.id, email: newUser.email };
+        return { id: newUser.id, email: newUser.email, accessRole: 'user' };
     }
 }
 
