@@ -14,11 +14,29 @@ class AuthService {
         }
     }
 
+    writeUsers(users) {
+        fs.writeFileSync(this.filePath, JSON.stringify(users, null, 2), 'utf8');
+    }
+
     validateLogin(email, password) {
         const users = this.readUsers();
         const user = users.find(u => u.email === email);
         if (!user || user.password !== password) return null;
-        return { id: user.id, name: user.name, email: user.email };
+        return { id: user.id, email: user.email };
+    }
+
+    register(email, password) {
+        const users = this.readUsers();
+        if (users.find(u => u.email === email)) return null;
+        const newUser = {
+            id: users.length ? users[users.length - 1].id + 1 : 1,
+            email,
+            password,
+            createdAt: new Date().toISOString()
+        };
+        users.push(newUser);
+        this.writeUsers(users);
+        return { id: newUser.id, email: newUser.email };
     }
 }
 
