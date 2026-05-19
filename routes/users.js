@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 
 const UserService = require('../services/userService');
+const requireAdmin = require('../middleware/requireAdmin');
 const userService = new UserService();
 
 // Create a new user form
@@ -10,7 +11,7 @@ router.get('/add', (req, res) => {
 });
 
 // Create a new user submit
-router.post('/add', (req, res) => {
+router.post('/add', requireAdmin, (req, res) => {
   const newUser = req.body;
   const createdUser = userService.createUser(newUser);
   res.redirect('/users/' + createdUser.id)
@@ -37,7 +38,7 @@ router.get('/update/:id', (req, res) => {
 });
 
 // Update a user by ID
-router.post('/update/:id', (req, res) => {
+router.post('/update/:id', requireAdmin, (req, res) => {
   const updatedUser = userService.updateUser(parseInt(req.params.id), req.body);
   if (!updatedUser) return res.status(404).send('User not found');
   res.redirect('/users/' + updatedUser.id)
@@ -51,7 +52,7 @@ router.get('/delete/:id', (req, res) => {
 });
 
 // Delete a user by ID
-router.post('/delete/:id', (req, res) => {
+router.post('/delete/:id', requireAdmin, (req, res) => {
   const deletedUser = userService.deleteUser(parseInt(req.params.id));
   if (!deletedUser) return res.status(404).send('User not found');
   res.redirect('/users')

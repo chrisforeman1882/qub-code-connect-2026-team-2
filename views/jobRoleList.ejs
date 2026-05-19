@@ -11,7 +11,9 @@
   <%- include('partials/navbar') %>
   <main class="main-content">
     <h1>Job Roles</h1>
+    <% if (locals.user && locals.user.accessRole === 'admin') { %>
     <a href="/job-roles/add" class="btn" style="margin-bottom: 1rem;">Add New Job Role</a>
+    <% } %>
     <% if (roles && roles.length > 0) { %>
       <table>
         <thead>
@@ -31,8 +33,10 @@
               <td><%= role.capability %></td>
               <td><%= role.description %></td>
               <td style="white-space: nowrap;">
+                <% if (locals.user && locals.user.accessRole === 'admin') { %>
                 <a href="/job-roles/edit/<%= role.id %>">Edit</a> |
                 <a href="/job-roles/delete/<%= role.id %>">Delete</a>
+                <% } %>
               </td>
             </tr>
           <% }); %>

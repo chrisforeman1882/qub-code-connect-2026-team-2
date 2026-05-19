@@ -1,6 +1,7 @@
 var express = require('express');
 var router = express.Router();
 const JobRoleService = require('../services/jobRoleService');
+const requireAdmin = require('../middleware/requireAdmin');
 const jobRoleService = new JobRoleService();
 
 router.get('/', (req, res) => {
@@ -14,7 +15,7 @@ router.get('/edit/:id', (req, res) => {
     res.render('editJobRole', { role, errors: [] });
 });
 
-router.post('/edit/:id', (req, res) => {
+router.post('/edit/:id', requireAdmin, (req, res) => {
     const id = parseInt(req.params.id);
     const { name, level, capability, description } = req.body;
     const errors = [];
@@ -39,7 +40,7 @@ router.get('/add', (req, res) => {
     res.render('addJobRole', { errors: [], formData: {} });
 });
 
-router.post('/add', (req, res) => {
+router.post('/add', requireAdmin, (req, res) => {
     const { name, level, capability, description } = req.body;
     const errors = [];
 
@@ -61,7 +62,7 @@ router.get('/delete/:id', (req, res) => {
     res.render('deleteJobRole', { role });
 });
 
-router.post('/delete/:id', (req, res) => {
+router.post('/delete/:id', requireAdmin, (req, res) => {
     const deleted = jobRoleService.deleteRole(parseInt(req.params.id));
     if (!deleted) return res.status(404).send('Job role not found');
     res.redirect('/job-roles');
