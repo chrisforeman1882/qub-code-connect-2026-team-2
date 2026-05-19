@@ -41,8 +41,6 @@ class EmployeeService {
     createEmployee(newEmployee) {
         const errors = this.validate(newEmployee);
         if (errors.length > 0) return { errors, employee: null };
-
-    createEmployee(newEmployee) {
         const employees = this.readEmployees();
         newEmployee.employeeNumber = employees.length
             ? employees[employees.length - 1].employeeNumber + 1
@@ -51,9 +49,6 @@ class EmployeeService {
         employees.push(newEmployee);
         this.writeEmployees(employees);
         return { errors: [], employee: newEmployee };
-        employees.push(newEmployee);
-        this.writeEmployees(employees);
-        return newEmployee;
     }
 
     deleteEmployee(employeeNumber) {

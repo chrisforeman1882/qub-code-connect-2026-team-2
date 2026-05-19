@@ -19,22 +19,6 @@
     <% } %>
 
     <form action="/employees/add" method="post">
-        <label for="employeeNumber">Employee Number:</label><br>
-        <input type="number" id="employeeNumber" name="employeeNumber" value="<%= formData.employeeNumber || '' %>"><br>
-
-        <label for="name">Name:</label><br>
-        <input type="text" id="name" name="name" value="<%= formData.name || '' %>"><br>
-
-        <label for="address">Address:</label><br>
-        <input type="text" id="address" name="address" value="<%= formData.address || '' %>"><br>
-
-        <label for="salary">Salary (£):</label><br>
-        <input type="number" id="salary" name="salary" value="<%= formData.salary || '' %>"><br>
-
-        <label for="role">Role:</label><br>
-        <input type="text" id="role" name="role" value="<%= formData.role || '' %>"><br>
-
-
       <div class="form-group">
         <label for="name">Name</label>
         <input type="text" id="name" name="name" value="<%= formData.name || '' %>">
@@ -52,7 +36,6 @@
         <input type="text" id="role" name="role" value="<%= formData.role || '' %>">
       </div>
       <div class="form-actions">
-
         <input type="submit" value="Add Employee">
         <a href="/employees" class="btn-cancel">Cancel</a>
       </div>
