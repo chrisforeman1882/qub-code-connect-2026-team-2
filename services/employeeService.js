@@ -34,7 +34,7 @@ class EmployeeService {
 
     validate(data) {
         const errors = [];
-        if (!data.name || !data.address || !data.salary || !data.role) {
+        if (!data.name || !data.address || !data.salary || !data.roleId) {
             errors.push('All fields are required.');
         }
         if (data.salary && Number(data.salary) <= 0) {
@@ -51,6 +51,7 @@ class EmployeeService {
             ? employees[employees.length - 1].employeeNumber + 1
             : 1;
         newEmployee.salary = Number(newEmployee.salary);
+        newEmployee.roleId = Number(newEmployee.roleId);
         employees.push(newEmployee);
         this.writeEmployees(employees);
         return { errors: [], employee: newEmployee };
@@ -58,16 +59,14 @@ class EmployeeService {
 
     updateEmployee(employeeNumber, data) {
         const employees = this.readEmployees();
-        const index = employees.findIndex(
-            (e) => e.employeeNumber === parseInt(employeeNumber)
-        );
+        const index = employees.findIndex(e => e.employeeNumber === parseInt(employeeNumber));
         if (index === -1) return null;
         employees[index] = {
-            employeeNumber: employees[index].employeeNumber,
+            ...employees[index],
             name: data.name,
             address: data.address,
             salary: Number(data.salary),
-            role: data.role
+            roleId: Number(data.roleId)
         };
         this.writeEmployees(employees);
         return employees[index];
