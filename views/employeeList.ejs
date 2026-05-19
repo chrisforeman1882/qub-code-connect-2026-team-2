@@ -20,21 +20,21 @@
             <thead>
                 <tr>
                     <th>Employee Number</th>
-                    <th>Name</th>
+                    <th data-sort="name">Name <span class="sort-indicator"></span></th>
                     <th>Address</th>
-                    <th>Salary</th>
+                    <th data-sort="salary">Salary <span class="sort-indicator"></span></th>
                     <th>Role</th>
                     <th>Action</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="employee-tbody">
                 <% employees.forEach(employee => { %>
                     <% const role = roles.find(r => r.id === employee.roleId); %>
                     <tr>
                         <td><%= employee.employeeNumber %></td>
                         <td><%= employee.name %></td>
                         <td><%= employee.address %></td>
-                        <td>£<%= employee.salary.toLocaleString() %></td>
+                        <td data-value="<%= employee.salary %>">£<%= employee.salary.toLocaleString() %></td>
                         <td><%= role ? role.name : '—' %></td>
                         <td>
                             <a href="/employees/<%= employee.employeeNumber %>">View</a>
@@ -53,5 +53,6 @@
 
   </main>
   <%- include('partials/footer') %>
+  <script src="/javascripts/employeeSort.js"></script>
 </body>
 </html>
