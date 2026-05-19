@@ -42,6 +42,40 @@ router.post('/add', (req, res) => {
   res.redirect('/employees');
 });
 
+// Edit employee form
+router.get('/edit/:employeeNumber', (req, res) => {
+  const employees = employeeService.getEmployees();
+  const employee = employees.find(
+    (e) => e.employeeNumber === parseInt(req.params.employeeNumber)
+  );
+  if (!employee) return res.status(404).send('Employee not found');
+  res.render('editEmployee', { employee, errors: [] });
+});
+
+// Edit employee submit
+router.post('/edit/:employeeNumber', (req, res) => {
+  const { name, address, salary, role } = req.body;
+  const errors = [];
+
+  if (!name || !address || !salary || !role) {
+    errors.push('All fields are required.');
+  }
+  if (salary && Number(salary) <= 0) {
+    errors.push('Salary must be a positive number.');
+  }
+
+  if (errors.length > 0) {
+    return res.render('editEmployee', {
+      employee: { employeeNumber: parseInt(req.params.employeeNumber), name, address, salary, role },
+      errors
+    });
+  }
+
+  const updated = employeeService.updateEmployee(req.params.employeeNumber, { name, address, salary, role });
+  if (!updated) return res.status(404).send('Employee not found');
+  res.redirect('/employees');
+});
+
 // Delete employee form
 router.get('/delete/:employeeNumber', (req, res) => {
   const employees = employeeService.getEmployees();
