@@ -12,9 +12,7 @@
   <main class="main-content">
     <h1>Employee List</h1>
     <% if (locals.user && locals.user.accessRole === 'admin') { %>
-    <form action="/employees/add" method="get" style="width: fit-content; margin-bottom: 1rem;">
-      <input type="submit" value="Add New Employee">
-    </form>
+    <a href="/employees/add" class="btn" style="margin-bottom: 1rem;">Add New Employee</a>
     <% } %>
 
     <% if (employees && employees.length > 0) { %>
