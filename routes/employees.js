@@ -1,4 +1,4 @@
-var express = require('express');
+﻿var express = require('express');
 var router = express.Router();
 
 const EmployeeService = require('../services/employeeService');
@@ -95,7 +95,9 @@ router.post('/delete/:employeeNumber', requireAdmin, (req, res) => {
 router.get('/:employeeNumber', (req, res) => {
   const employee = employeeService.getEmployeeById(req.params.employeeNumber);
   if (!employee) return res.status(404).send('Employee not found');
-  res.render('employeeDetail', { employee: employee });
+  const roles = jobRoleService.getAllRoles();
+  res.render('employeeDetail', { employee, roles });
 });
 
 module.exports = router;
+

@@ -13,6 +13,7 @@
     <h1>Employee Information</h1>
 
     <% if (employee) { %>
+      <% const role = roles.find(r => r.id === employee.roleId); %>
       <table>
         <thead>
           <tr>
@@ -29,7 +30,7 @@
             <td><%= employee.name %></td>
             <td><%= employee.address %></td>
             <td>£<%= employee.salary.toLocaleString() %></td>
-            <td><%= employee.role %></td>
+            <td><%= role ? role.name : '—' %></td>
           </tr>
         </tbody>
       </table>
