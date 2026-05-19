@@ -18,11 +18,7 @@ router.get('/edit/:id', (req, res) => {
 router.post('/edit/:id', requireAdmin, (req, res) => {
     const id = parseInt(req.params.id);
     const { name, level, capability, description } = req.body;
-    const errors = [];
-
-    if (!name || !level || !capability || !description) {
-        errors.push('All fields are required.');
-    }
+    const errors = jobRoleService.validate({ name, level, capability, description });
 
     if (errors.length > 0) {
         return res.render('editJobRole', {
@@ -42,11 +38,7 @@ router.get('/add', (req, res) => {
 
 router.post('/add', requireAdmin, (req, res) => {
     const { name, level, capability, description } = req.body;
-    const errors = [];
-
-    if (!name || !level || !capability || !description) {
-        errors.push('All fields are required.');
-    }
+    const errors = jobRoleService.validate({ name, level, capability, description });
 
     if (errors.length > 0) {
         return res.render('addJobRole', { errors, formData: { name, level, capability, description } });

@@ -1,9 +1,12 @@
 var express = require('express');
 var router = express.Router();
+const JobRoleService = require('../services/jobRoleService');
+const jobRoleService = new JobRoleService();
 
-/* GET home page. */
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Express' });
+  const allRoles = jobRoleService.getAllRoles();
+  const recentRoles = [...allRoles].sort((a, b) => b.id - a.id).slice(0, 3);
+  res.render('index', { recentRoles });
 });
 
 module.exports = router;

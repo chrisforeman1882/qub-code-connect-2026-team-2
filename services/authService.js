@@ -25,6 +25,17 @@ class AuthService {
         return { id: user.id, email: user.email, accessRole: user.accessRole || 'user' };
     }
 
+    validateRegistration(email, password) {
+        const errors = [];
+        if (!email || !password) {
+            errors.push('Email and password are required.');
+        }
+        if (password && password.length < 6) {
+            errors.push('Password must be at least 6 characters.');
+        }
+        return errors;
+    }
+
     register(email, password) {
         const users = this.readUsers();
         if (users.find(u => u.email === email)) return null;

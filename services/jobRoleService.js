@@ -44,6 +44,14 @@ class JobRoleService {
         return newRole;
     }
 
+    validate(data) {
+        const errors = [];
+        if (!data.name || !data.level || !data.capability || !data.description) {
+            errors.push('All fields are required.');
+        }
+        return errors;
+    }
+
     deleteRole(id) {
         const roles = this.readRoles();
         const index = roles.findIndex(r => r.id === id);

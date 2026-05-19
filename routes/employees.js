@@ -23,15 +23,7 @@ router.get('/add', (req, res) => {
 // Add employee submit
 router.post('/add', requireAdmin, (req, res) => {
   const { name, address, salary, roleId } = req.body;
-  const errors = [];
-
-  if (!name || !address || !salary || !roleId) {
-    errors.push('All fields are required.');
-  }
-
-  if (salary && Number(salary) <= 0) {
-    errors.push('Salary must be a positive number.');
-  }
+  const errors = employeeService.validate(req.body);
 
   if (errors.length > 0) {
     const roles = jobRoleService.getAllRoles();
@@ -53,24 +45,15 @@ router.get('/edit/:employeeNumber', (req, res) => {
 
 // Edit employee submit
 router.post('/edit/:employeeNumber', requireAdmin, (req, res) => {
-  const { name, address, salary, roleId } = req.body;
-  const errors = [];
-
-  if (!name || !address || !salary || !roleId) {
-    errors.push('All fields are required.');
-  }
-
-  if (salary && Number(salary) <= 0) {
-    errors.push('Salary must be a positive number.');
-  }
+  const errors = employeeService.validate(req.body);
 
   if (errors.length > 0) {
-    const employees = employeeService.getEmployees();
-    const employee = employees.find(e => e.employeeNumber === parseInt(req.params.employeeNumber));
+    const employee = employeeService.getEmployeeById(req.params.employeeNumber);
     const roles = jobRoleService.getAllRoles();
     return res.render('editEmployee', { employee: { ...employee, ...req.body }, roles, errors });
   }
 
+  const { name, address, salary, roleId } = req.body;
   const updated = employeeService.updateEmployee(req.params.employeeNumber, { name, address, salary, roleId });
   if (!updated) return res.redirect('/employees');
   res.redirect('/employees');
