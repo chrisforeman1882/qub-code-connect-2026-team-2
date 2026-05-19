@@ -416,6 +416,8 @@ input[type="submit"]:hover {
   font-family: inherit;
   text-decoration: none;
   transition: background-color 0.2s;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .btn:hover {
