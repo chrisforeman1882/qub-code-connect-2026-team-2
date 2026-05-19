@@ -35,11 +35,12 @@
 
       <p><strong>Warning:</strong> This action cannot be undone.</p>
 
-      <form action="/job-roles/delete/<%= role.id %>" method="post">
-        <input type="submit" value="Confirm Delete" />
+      <form action="/job-roles/delete/<%= role.id %>" method="post" style="width: fit-content;">
+        <div class="form-actions">
+          <input type="submit" value="Confirm Delete" />
+          <a href="/job-roles" class="btn-secondary">Cancel</a>
+        </div>
       </form>
-
-      <a href="/job-roles">Cancel</a>
     </main>
     <%- include('partials/footer') %>
   </body>

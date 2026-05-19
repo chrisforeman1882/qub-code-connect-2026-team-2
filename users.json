@@ -1,14 +1,16 @@
 [
   {
     "id": 1,
-    "name": "Test",
+    "name": "Test User",
     "email": "test@test.com",
-    "role": "Software Engineer"
+    "role": "Software Engineer",
+    "password": "password123"
   },
   {
-    "name": "",
-    "email": "",
+    "id": 2,
+    "name": "Admin User",
+    "email": "admin@kainos.com",
     "role": "",
-    "id": 2
+    "password": "admin123"
   }
 ]
