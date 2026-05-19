@@ -25,14 +25,7 @@ router.get('/register', (req, res) => {
 
 router.post('/register', (req, res) => {
     const { email, password } = req.body;
-    const errors = [];
-
-    if (!email || !password) {
-        errors.push('Email and password are required.');
-    }
-    if (password && password.length < 6) {
-        errors.push('Password must be at least 6 characters.');
-    }
+    const errors = authService.validateRegistration(email, password);
 
     if (errors.length > 0) {
         return res.render('register', { errors, formData: req.body });

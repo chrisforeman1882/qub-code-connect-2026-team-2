@@ -25,19 +25,37 @@
         <p>Kainos internal employee management platform.</p>
       </div>
     </div>
-    <div class="card-grid">
-      <div class="card">
-        <h3>Employees</h3>
-        <p>View and manage employee records.</p>
-        <a href="/employees">View Employees</a>
+    <div class="home-layout">
+      <div class="card-grid">
+        <div class="card">
+          <h3>Employees</h3>
+          <p>View and manage employee records.</p>
+          <a href="/employees">View Employees</a>
+        </div>
+        <% if (!locals.user) { %>
+        <div class="card">
+          <h3>Login</h3>
+          <p>Sign in to access the portal.</p>
+          <a href="/login">Login</a>
+        </div>
+        <% } %>
       </div>
-      <% if (!locals.user) { %>
-      <div class="card">
-        <h3>Login</h3>
-        <p>Sign in to access the portal.</p>
-        <a href="/login">Login</a>
-      </div>
-      <% } %>
+      <aside class="recent-jobs-panel">
+        <h3>Recent Job Roles</h3>
+        <% if (recentRoles.length === 0) { %>
+          <p class="recent-jobs-empty">No job roles yet.</p>
+        <% } else { %>
+          <ul class="recent-jobs-list">
+            <% recentRoles.forEach(role => { %>
+              <li class="recent-job-item">
+                <span class="recent-job-name"><%= role.name %></span>
+                <span class="recent-job-level"><%= role.level %></span>
+              </li>
+            <% }) %>
+          </ul>
+          <a href="/job-roles" class="recent-jobs-all">View all roles &rarr;</a>
+        <% } %>
+      </aside>
     </div>
   </main>
   <%- include('partials/footer') %>
