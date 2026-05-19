@@ -9,7 +9,7 @@
 body {
   font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
   font-size: 16px;
-  color: #1a1a2e;
+  color: #575756;
   background-color: #f5f5f5;
   min-height: 100vh;
   display: flex;
@@ -18,7 +18,7 @@ body {
 
 /* ── Navbar ── */
 .navbar {
-  background-color: #003878;
+  background-color: #283583;
   padding: 0 2rem;
   height: 64px;
   display: flex;
@@ -62,7 +62,7 @@ body {
 }
 
 .navbar-nav a:hover {
-  color: #a8d4f0;
+  color: #b8e68a;
   text-decoration: none;
 }
 
@@ -77,23 +77,23 @@ body {
 
 /* ── Typography ── */
 h1 {
-  color: #003878;
+  color: #283583;
   font-size: 1.75rem;
   font-weight: 700;
   margin-bottom: 1.5rem;
   padding-bottom: 0.5rem;
-  border-bottom: 3px solid #003878;
+  border-bottom: 3px solid #61a83f;
 }
 
 h2 {
-  color: #003878;
+  color: #283583;
   font-size: 1.4rem;
   font-weight: 600;
   margin-bottom: 1rem;
 }
 
 h3 {
-  color: #003878;
+  color: #283583;
   font-size: 1.1rem;
   font-weight: 600;
   margin-bottom: 0.75rem;
@@ -116,7 +116,7 @@ table {
 }
 
 thead {
-  background-color: #003878;
+  background-color: #283583;
   color: #ffffff;
 }
 
@@ -139,17 +139,17 @@ tbody tr:last-child td {
 }
 
 tbody tr:hover {
-  background-color: #f0f5ff;
+  background-color: #f2f8ee;
 }
 
 /* ── Links ── */
 a {
-  color: #003878;
+  color: #283583;
   text-decoration: none;
 }
 
 a:hover {
-  color: #0071CE;
+  color: #61a83f;
   text-decoration: underline;
 }
 
@@ -168,8 +168,8 @@ textarea {
 
 textarea:focus {
   outline: none;
-  border-color: #003878;
-  box-shadow: 0 0 0 3px rgba(0, 56, 120, 0.12);
+  border-color: #61a83f;
+  box-shadow: 0 0 0 3px rgba(97, 168, 63, 0.2);
 }
 
 /* ── Form actions ── */
@@ -180,7 +180,7 @@ textarea:focus {
 }
 
 .btn-cancel {
-  color: #6b7280;
+  color: #575756;
   font-size: 0.95rem;
 }
 
@@ -224,8 +224,8 @@ input[type="text"]:focus,
 input[type="email"]:focus,
 input[type="password"]:focus {
   outline: none;
-  border-color: #003878;
-  box-shadow: 0 0 0 3px rgba(0, 56, 120, 0.12);
+  border-color: #61a83f;
+  box-shadow: 0 0 0 3px rgba(97, 168, 63, 0.2);
 }
 
 input[type="password"] {
@@ -240,7 +240,7 @@ input[type="password"] {
 }
 
 input[type="submit"] {
-  background-color: #003878;
+  background-color: #61a83f;
   color: #ffffff;
   border: none;
   padding: 0.6rem 1.75rem;
@@ -253,7 +253,7 @@ input[type="submit"] {
 }
 
 input[type="submit"]:hover {
-  background-color: #0071CE;
+  background-color: #004631;
 }
 
 /* ── Warning box ── */
@@ -271,7 +271,7 @@ input[type="submit"]:hover {
 
 /* ── Hero ── */
 .hero {
-  background: linear-gradient(135deg, #003878 0%, #0071CE 100%);
+  background: linear-gradient(135deg, #283583 0%, #61a83f 100%);
   color: #ffffff;
   padding: 3rem 2.5rem;
   border-radius: 8px;
@@ -309,18 +309,6 @@ input[type="submit"]:hover {
   pointer-events: none;
 }
 
-.hero-video-cover {
-  position: absolute;
-  inset: 0;
-  background: url('/images/belfast-riverside.jpg') center center / cover no-repeat;
-  z-index: 2;
-  animation: coverFadeOut 0.8s ease 2s forwards;
-}
-
-@keyframes coverFadeOut {
-  to { opacity: 0; pointer-events: none; }
-}
-
 .hero-video-bg iframe {
   position: absolute;
   top: 50%;
@@ -333,6 +321,18 @@ input[type="submit"]:hover {
   border: none;
 }
 
+.hero-video-cover {
+  position: absolute;
+  inset: 0;
+  background: url('/images/belfast-riverside.jpg') center center / cover no-repeat;
+  z-index: 2;
+  animation: coverFadeOut 0.8s ease 2s forwards;
+}
+
+@keyframes coverFadeOut {
+  to { opacity: 0; pointer-events: none; }
+}
+
 .hero-content {
   position: relative;
   z-index: 3;
@@ -341,7 +341,7 @@ input[type="submit"]:hover {
   justify-content: center;
   height: 100%;
   padding: 3rem 2.5rem;
-  background: rgba(0, 30, 70, 0.55);
+  background: rgba(40, 53, 131, 0.5);
 }
 
 /* ── Cards ── */
@@ -357,24 +357,24 @@ input[type="submit"]:hover {
   border-radius: 8px;
   padding: 1.5rem;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
-  border-top: 4px solid #003878;
+  border-top: 4px solid #61a83f;
 }
 
 .card h3 {
-  color: #003878;
+  color: #283583;
   margin-bottom: 0.5rem;
   border: none;
 }
 
 .card p {
-  color: #6b7280;
+  color: #575756;
   font-size: 0.9rem;
   margin-bottom: 1rem;
 }
 
 .card a {
   display: inline-block;
-  background-color: #003878;
+  background-color: #61a83f;
   color: #ffffff;
   padding: 0.5rem 1.25rem;
   border-radius: 4px;
@@ -385,13 +385,13 @@ input[type="submit"]:hover {
 }
 
 .card a:hover {
-  background-color: #0071CE;
+  background-color: #004631;
   text-decoration: none;
 }
 
 /* ── Footer ── */
 .footer {
-  background-color: #003878;
+  background-color: #283583;
   color: #ffffff;
   padding: 2rem;
   margin-top: auto;
@@ -434,7 +434,7 @@ input[type="submit"]:hover {
 }
 
 .footer a {
-  color: #a8d4f0;
+  color: #b8e68a;
 }
 
 .footer a:hover {
@@ -457,7 +457,7 @@ input[type="submit"]:hover {
 /* ── Buttons ── */
 .btn {
   display: inline-block;
-  background-color: #003878;
+  background-color: #61a83f;
   color: #ffffff;
   border: none;
   padding: 0.55rem 1.5rem;
@@ -473,7 +473,7 @@ input[type="submit"]:hover {
 }
 
 .btn:hover {
-  background-color: #0071CE;
+  background-color: #004631;
   color: #ffffff;
   text-decoration: none;
 }
@@ -527,8 +527,8 @@ input[type="submit"]:hover {
 
 .form-group input:focus {
   outline: none;
-  border-color: #003878;
-  box-shadow: 0 0 0 3px rgba(0, 56, 120, 0.12);
+  border-color: #61a83f;
+  box-shadow: 0 0 0 3px rgba(97, 168, 63, 0.2);
 }
 
 /* ── Error message ── */
