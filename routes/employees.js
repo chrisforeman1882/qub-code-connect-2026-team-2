@@ -17,11 +17,27 @@ router.get('/add', (req, res) => {
 
 // Add employee submit
 router.post('/add', (req, res) => {
-  const { errors } = employeeService.createEmployee(req.body);
+  const { name, address, salary, role } = req.body;
+  const errors = [];
+
+  if (!name || !address || !salary || !role) {
+    errors.push('All fields are required.');
+  }
+
+  if (salary && Number(salary) <= 0) {
+    errors.push('Salary must be a positive number.');
+  }
 
   if (errors.length > 0) {
     return res.render('addEmployee', { errors: errors, formData: req.body });
   }
+
+  employeeService.createEmployee({
+    name: name,
+    address: address,
+    salary: Number(salary),
+    role: role
+  });
 
   res.redirect('/employees');
 });

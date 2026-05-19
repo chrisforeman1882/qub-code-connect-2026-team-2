@@ -14,23 +14,18 @@ class EmployeeService {
             return [];
         }
     }
-  
 
-  writeEmployees(employees) {
-    try {
-      fs.writeFileSync(
-        this.filePath,
-        JSON.stringify(employees, null, 2),
-        'utf8'
-      );
-    } catch (err) {
-      console.error('Error writing employees:', err);
+    writeEmployees(employees) {
+        try {
+            fs.writeFileSync(this.filePath, JSON.stringify(employees, null, 2), 'utf8');
+        } catch (err) {
+            console.error('Error writing employees:', err);
+        }
     }
-  }
 
-  getEmployees() {
-    return this.readEmployees();
-  }
+    getEmployees() {
+        return this.readEmployees();
+    }
 
     validate(data) {
         const errors = [];
@@ -47,6 +42,7 @@ class EmployeeService {
         const errors = this.validate(newEmployee);
         if (errors.length > 0) return { errors, employee: null };
 
+    createEmployee(newEmployee) {
         const employees = this.readEmployees();
         newEmployee.employeeNumber = employees.length
             ? employees[employees.length - 1].employeeNumber + 1
@@ -55,6 +51,9 @@ class EmployeeService {
         employees.push(newEmployee);
         this.writeEmployees(employees);
         return { errors: [], employee: newEmployee };
+        employees.push(newEmployee);
+        this.writeEmployees(employees);
+        return newEmployee;
     }
 
     deleteEmployee(employeeNumber) {
