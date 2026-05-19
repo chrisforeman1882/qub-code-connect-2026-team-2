@@ -32,14 +32,29 @@ class EmployeeService {
     return this.readEmployees();
   }
 
+    validate(data) {
+        const errors = [];
+        if (!data.name || !data.address || !data.salary || !data.role) {
+            errors.push('All fields are required.');
+        }
+        if (data.salary && Number(data.salary) <= 0) {
+            errors.push('Salary must be a positive number.');
+        }
+        return errors;
+    }
+
     createEmployee(newEmployee) {
+        const errors = this.validate(newEmployee);
+        if (errors.length > 0) return { errors, employee: null };
+
         const employees = this.readEmployees();
         newEmployee.employeeNumber = employees.length
             ? employees[employees.length - 1].employeeNumber + 1
             : 1;
+        newEmployee.salary = Number(newEmployee.salary);
         employees.push(newEmployee);
         this.writeEmployees(employees);
-        return newEmployee;
+        return { errors: [], employee: newEmployee };
     }
 
     deleteEmployee(employeeNumber) {
