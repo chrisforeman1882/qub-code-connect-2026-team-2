@@ -2,7 +2,7 @@ const fs = require('fs');
 
 class JobRoleService {
     constructor() {
-        this.filePath = 'jobRole.json';
+        this.filePath = 'jobRoles.json';
     }
 
     readRoles() {
@@ -33,6 +33,24 @@ class JobRoleService {
         roles[index] = { id, ...updated };
         this.writeRoles(roles);
         return roles[index];
+    }
+
+    createRole(data) {
+        const roles = this.readRoles();
+        const maxId = roles.length > 0 ? Math.max(...roles.map(r => r.id)) : 0;
+        const newRole = { id: maxId + 1, ...data };
+        roles.push(newRole);
+        this.writeRoles(roles);
+        return newRole;
+    }
+
+    deleteRole(id) {
+        const roles = this.readRoles();
+        const index = roles.findIndex(r => r.id === id);
+        if (index === -1) return null;
+        const deleted = roles.splice(index, 1)[0];
+        this.writeRoles(roles);
+        return deleted;
     }
 }
 
