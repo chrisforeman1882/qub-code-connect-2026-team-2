@@ -11,6 +11,9 @@
   <%- include('partials/navbar') %>
   <main class="main-content">
     <h1>Employee List</h1>
+    <form action="/employees/add" method="get" style="width: fit-content; margin-bottom: 1rem;">
+      <input type="submit" value="Add New Employee">
+    </form>
 
     <% if (employees && employees.length > 0) { %>
         <table>
@@ -46,9 +49,6 @@
       <p>No employees found.</p>
     <% } %>
 
-    <form action="/employees/add" method="get" style="width: fit-content;">
-      <input type="submit" value="Add New Employee">
-    </form>
   </main>
   <%- include('partials/footer') %>
 </body>

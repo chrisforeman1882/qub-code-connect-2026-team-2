@@ -191,13 +191,24 @@ textarea:focus {
   gap: 1rem;
 }
 
-.btn-cancel {
-  color: #575756;
+.btn-secondary {
+  display: inline-block;
+  background-color: #6b7280;
+  color: #ffffff;
+  padding: 0.6rem 1.75rem;
+  border-radius: 4px;
   font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: inherit;
+  transition: background-color 0.2s;
+  cursor: pointer;
 }
 
-.btn-cancel:hover {
-  color: #374151;
+.btn-secondary:hover {
+  background-color: #4b5563;
+  color: #ffffff;
+  text-decoration: none;
 }
 
 /* ── Forms ── */
