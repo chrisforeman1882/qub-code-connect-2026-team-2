@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Delete Job Role | Kainos</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="stylesheet" href="/stylesheets/style.css" />
+  </head>
+  <body>
+    <%- include('partials/navbar') %>
+    <main class="main-content">
+      <h1>Delete Job Role</h1>
+
+      <p>You are about to permanently delete the following job role:</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Level</th>
+            <th>Capability</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><%= role.name %></td>
+            <td><%= role.level %></td>
+            <td><%= role.capability %></td>
+            <td><%= role.description %></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p><strong>Warning:</strong> This action cannot be undone.</p>
+
+      <form action="/job-roles/delete/<%= role.id %>" method="post">
+        <input type="submit" value="Confirm Delete" />
+      </form>
+
+      <a href="/job-roles">Cancel</a>
+    </main>
+    <%- include('partials/footer') %>
+  </body>
+</html>
