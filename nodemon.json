@@ -1,0 +1,3 @@
+{
+  "ignore": ["users.json", "employee.json", "jobRole.json", "jobRoles.json"]
+}

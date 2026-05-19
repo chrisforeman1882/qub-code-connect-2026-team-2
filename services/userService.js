@@ -52,10 +52,9 @@ class UserService {
         const userIndex = users.findIndex(user => user.id === id);
         if (userIndex === -1) return null;
 
-        updatedUser.id = id;
-        users[userIndex] = updatedUser;
+        users[userIndex] = { ...users[userIndex], ...updatedUser, id };
         this.writeUsers(users);
-        return updatedUser;
+        return users[userIndex];
     }
 
     // Delete a user by ID
