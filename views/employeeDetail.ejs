@@ -3,42 +3,110 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Employee Information | Kainos</title>
+  <title>Employee Profile | Kainos</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="stylesheet" href="/stylesheets/style.css">
+  <style>
+    .profile-card {
+      max-width: 540px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 1.5rem auto;
+    }
+
+    .profile-header {
+      background-color: #f4f4f4;
+      padding: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .profile-avatar {
+      font-size: 3rem;
+      line-height: 1;
+    }
+
+    .profile-header-info {
+      flex: 1;
+    }
+
+    .profile-name {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin: 0 0 0.2rem 0;
+    }
+
+    .profile-role {
+      color: #555;
+      margin: 0;
+    }
+
+    .profile-emp-number {
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .profile-details {
+      padding: 1.5rem;
+    }
+
+    .profile-field {
+      margin-bottom: 1.2rem;
+    }
+
+    .profile-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .profile-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #888;
+      margin-bottom: 0.2rem;
+    }
+
+    .profile-value {
+      font-size: 1rem;
+      color: #222;
+    }
+  </style>
 </head>
 <body>
   <%- include('partials/navbar') %>
   <main class="main-content">
-    <h1>Employee Information</h1>
+    <h1>Employee Profile</h1>
 
     <% if (employee) { %>
       <% const role = roles.find(r => r.id === employee.roleId); %>
-      <table>
-        <thead>
-          <tr>
-            <th>Employee Number</th>
-            <th>Name</th>
-            <th>Address</th>
-            <th>Salary</th>
-            <th>Role</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><%= employee.employeeNumber %></td>
-            <td><%= employee.name %></td>
-            <td><%= employee.address %></td>
-            <td>£<%= employee.salary.toLocaleString() %></td>
-            <td><%= role ? role.name : '—' %></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="profile-avatar">👤</div>
+          <div class="profile-header-info">
+            <p class="profile-name"><%= employee.name %></p>
+            <p class="profile-role"><%= role ? role.name : '—' %></p>
+            <span class="profile-emp-number">Emp #<%= String(employee.employeeNumber).padStart(3, '0') %></span>
+          </div>
+        </div>
+        <div class="profile-details">
+          <div class="profile-field">
+            <p class="profile-label">Address</p>
+            <p class="profile-value"><%= employee.address %></p>
+          </div>
+          <div class="profile-field">
+            <p class="profile-label">Salary</p>
+            <p class="profile-value">£<%= employee.salary.toLocaleString() %></p>
+          </div>
+        </div>
+      </div>
     <% } else { %>
       <p>Employee not found.</p>
     <% } %>
 
-    <a href="/employees">Back to Employee List</a>
+    <a href="/employees">← Back to Employee List</a>
   </main>
   <%- include('partials/footer') %>
 </body>
