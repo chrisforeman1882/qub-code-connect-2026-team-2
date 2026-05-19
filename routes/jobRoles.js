@@ -35,4 +35,36 @@ router.post('/edit/:id', (req, res) => {
     res.redirect('/job-roles');
 });
 
+router.get('/add', (req, res) => {
+    res.render('addJobRole', { errors: [], formData: {} });
+});
+
+router.post('/add', (req, res) => {
+    const { name, level, capability, description } = req.body;
+    const errors = [];
+
+    if (!name || !level || !capability || !description) {
+        errors.push('All fields are required.');
+    }
+
+    if (errors.length > 0) {
+        return res.render('addJobRole', { errors, formData: { name, level, capability, description } });
+    }
+
+    jobRoleService.createRole({ name, level, capability, description });
+    res.redirect('/job-roles');
+});
+
+router.get('/delete/:id', (req, res) => {
+    const role = jobRoleService.getRoleById(parseInt(req.params.id));
+    if (!role) return res.status(404).send('Job role not found');
+    res.render('deleteJobRole', { role });
+});
+
+router.post('/delete/:id', (req, res) => {
+    const deleted = jobRoleService.deleteRole(parseInt(req.params.id));
+    if (!deleted) return res.status(404).send('Job role not found');
+    res.redirect('/job-roles');
+});
+
 module.exports = router;
