@@ -251,6 +251,24 @@ input[type="password"] {
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 
+select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  margin-bottom: 1.25rem;
+  background-color: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+select:focus {
+  outline: none;
+  border-color: #003878;
+  box-shadow: 0 0 0 3px rgba(0, 56, 120, 0.12);
+}
+
 input[type="submit"] {
   background-color: #61a83f;
   color: #ffffff;

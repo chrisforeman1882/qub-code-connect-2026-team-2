@@ -4,20 +4,20 @@
     "name": "Alice Johnson",
     "address": "12 Botanic Avenue, Belfast, BT7 1JN",
     "salary": 52000,
-    "role": "Software Engineer"
+    "roleId": 1
   },
   {
     "employeeNumber": 2,
     "name": "Bob Smith",
     "address": "34 University Street, Belfast, BT7 1FY",
     "salary": 67000,
-    "role": "Senior Consultant"
+    "roleId": 4
   },
   {
     "employeeNumber": 3,
     "name": "Carol Hughes",
     "address": "7 Lisburn Road, Belfast, BT9 7AA",
     "salary": 80000,
-    "role": "Delivery Manager"
+    "roleId": 3
   }
 ]
