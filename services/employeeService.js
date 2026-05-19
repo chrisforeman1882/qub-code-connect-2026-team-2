@@ -51,6 +51,23 @@ class EmployeeService {
         return { errors: [], employee: newEmployee };
     }
 
+    updateEmployee(employeeNumber, data) {
+        const employees = this.readEmployees();
+        const index = employees.findIndex(
+            (e) => e.employeeNumber === parseInt(employeeNumber)
+        );
+        if (index === -1) return null;
+        employees[index] = {
+            employeeNumber: employees[index].employeeNumber,
+            name: data.name,
+            address: data.address,
+            salary: Number(data.salary),
+            role: data.role
+        };
+        this.writeEmployees(employees);
+        return employees[index];
+    }
+
     deleteEmployee(employeeNumber) {
         const employees = this.readEmployees();
         const filtered = employees.filter(
