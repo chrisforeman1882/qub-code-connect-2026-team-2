@@ -22,7 +22,7 @@
             <th>Level</th>
             <th>Capability</th>
             <th>Description</th>
-            <th style="white-space: nowrap;">Action</th>
+            <% if (locals.user && locals.user.accessRole === 'admin') { %><th style="white-space: nowrap;">Action</th><% } %>
           </tr>
         </thead>
         <tbody>
@@ -32,12 +32,12 @@
               <td><%= role.level %></td>
               <td><%= role.capability %></td>
               <td><%= role.description %></td>
+              <% if (locals.user && locals.user.accessRole === 'admin') { %>
               <td style="white-space: nowrap;">
-                <% if (locals.user && locals.user.accessRole === 'admin') { %>
                 <a href="/job-roles/edit/<%= role.id %>">Edit</a> |
                 <a href="/job-roles/delete/<%= role.id %>">Delete</a>
-                <% } %>
               </td>
+              <% } %>
             </tr>
           <% }); %>
         </tbody>

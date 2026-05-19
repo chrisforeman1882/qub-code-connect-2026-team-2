@@ -12,6 +12,10 @@
   <main class="main-content">
     <h1>User List</h1>
 
+    <% if (locals.user && locals.user.accessRole === 'admin') { %>
+    <a href="/users/add" class="btn" style="margin-bottom: 1rem;">Add New User</a>
+    <% } %>
+
     <% if (users && users.length > 0) { %>
       <table>
         <thead>
@@ -19,9 +23,7 @@
             <th>Name</th>
             <th>Email</th>
             <th>Role</th>
-            <th></th>
-            <th></th>
-            <th></th>
+            <th style="white-space: nowrap;">Action</th>
           </tr>
         </thead>
         <tbody>
@@ -30,9 +32,13 @@
               <td><%= user.name %></td>
               <td><%= user.email %></td>
               <td><%= user.role %></td>
-              <td><a href="/users/<%= user.id %>">View</a></td>
-              <td><a href="/users/update/<%= user.id %>">Edit</a></td>
-              <td><a href="/users/delete/<%= user.id %>">Delete</a></td>
+              <td style="white-space: nowrap;">
+                <a href="/users/<%= user.id %>">View</a>
+                <% if (locals.user && locals.user.accessRole === 'admin') { %>
+                | <a href="/users/update/<%= user.id %>">Edit</a>
+                | <a href="/users/delete/<%= user.id %>">Delete</a>
+                <% } %>
+              </td>
             </tr>
           <% }); %>
         </tbody>
@@ -40,10 +46,6 @@
     <% } else { %>
       <p>No users found.</p>
     <% } %>
-
-    <form action="/users/add" method="get">
-      <input type="submit" value="Add New User">
-    </form>
   </main>
   <%- include('partials/footer') %>
 </body>

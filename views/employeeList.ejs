@@ -24,7 +24,7 @@
                     <th>Address</th>
                     <th>Salary</th>
                     <th>Role</th>
-                    <th>Action</th>
+                    <% if (locals.user) { %><th style="white-space: nowrap;">Action</th><% } %>
                 </tr>
             </thead>
             <tbody>
@@ -36,13 +36,15 @@
                         <td><%= employee.address %></td>
                         <td>£<%= employee.salary.toLocaleString() %></td>
                         <td><%= role ? role.name : '—' %></td>
-                        <td>
+                        <% if (locals.user) { %>
+                        <td style="white-space: nowrap;">
                             <a href="/employees/<%= employee.employeeNumber %>">View</a>
-                            <% if (locals.user && locals.user.accessRole === 'admin') { %>
+                            <% if (locals.user.accessRole === 'admin') { %>
                             | <a href="/employees/edit/<%= employee.employeeNumber %>">Edit</a>
                             | <a href="/employees/delete/<%= employee.employeeNumber %>">Delete</a>
                             <% } %>
                         </td>
+                        <% } %>
                     </tr>
                 <% }); %>
             </tbody>
