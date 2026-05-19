@@ -27,6 +27,11 @@ class EmployeeService {
         return this.readEmployees();
     }
 
+    getEmployeeById(employeeNumber) {
+        const employees = this.readEmployees();
+        return employees.find((e) => e.employeeNumber === parseInt(employeeNumber)) || null;
+    }
+
     validate(data) {
         const errors = [];
         if (!data.name || !data.address || !data.salary || !data.roleId) {

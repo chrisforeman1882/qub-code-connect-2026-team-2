@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Information | Kainos</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+  <%- include('partials/navbar') %>
+  <main class="main-content">
+    <h1>Employee Information</h1>
+
+    <% if (employee) { %>
+      <table>
+        <thead>
+          <tr>
+            <th>Employee Number</th>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Salary</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><%= employee.employeeNumber %></td>
+            <td><%= employee.name %></td>
+            <td><%= employee.address %></td>
+            <td>£<%= employee.salary.toLocaleString() %></td>
+            <td><%= employee.role %></td>
+          </tr>
+        </tbody>
+      </table>
+    <% } else { %>
+      <p>Employee not found.</p>
+    <% } %>
+
+    <a href="/employees">Back to Employee List</a>
+  </main>
+  <%- include('partials/footer') %>
+</body>
+</html>

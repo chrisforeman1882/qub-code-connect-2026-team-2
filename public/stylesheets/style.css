@@ -201,7 +201,7 @@ textarea:focus {
 }
 
 /* ── Forms ── */
-form {
+.main-content form {
   background: #ffffff;
   padding: 1.75rem;
   border-radius: 8px;

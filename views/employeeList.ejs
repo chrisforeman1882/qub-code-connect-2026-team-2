@@ -34,8 +34,9 @@
                         <td>£<%= employee.salary.toLocaleString() %></td>
                         <td><%= role ? role.name : '—' %></td>
                         <td>
-                          <a href="/employees/edit/<%= employee.employeeNumber %>">Edit</a>
-                          <a href="/employees/delete/<%= employee.employeeNumber %>">Delete</a>
+                            <a href="/employees/<%= employee.employeeNumber %>">View</a> |
+                            <a href="/employees/edit/<%= employee.employeeNumber %>">Edit</a> |
+                            <a href="/employees/delete/<%= employee.employeeNumber %>">Delete</a>
                         </td>
                     </tr>
                 <% }); %>

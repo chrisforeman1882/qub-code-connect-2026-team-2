@@ -90,4 +90,11 @@ router.post('/delete/:employeeNumber', (req, res) => {
   res.redirect('/employees');
 });
 
+// View single employee
+router.get('/:employeeNumber', (req, res) => {
+  const employee = employeeService.getEmployeeById(req.params.employeeNumber);
+  if (!employee) return res.status(404).send('Employee not found');
+  res.render('employeeDetail', { employee: employee });
+});
+
 module.exports = router;
