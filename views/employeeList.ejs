@@ -11,9 +11,11 @@
   <%- include('partials/navbar') %>
   <main class="main-content">
     <h1>Employee List</h1>
+    <% if (locals.user && locals.user.accessRole === 'admin') { %>
     <form action="/employees/add" method="get" style="width: fit-content; margin-bottom: 1rem;">
       <input type="submit" value="Add New Employee">
     </form>
+    <% } %>
 
     <% if (employees && employees.length > 0) { %>
         <table>
@@ -37,9 +39,11 @@
                         <td>£<%= employee.salary.toLocaleString() %></td>
                         <td><%= role ? role.name : '—' %></td>
                         <td>
-                            <a href="/employees/<%= employee.employeeNumber %>">View</a> |
-                            <a href="/employees/edit/<%= employee.employeeNumber %>">Edit</a> |
-                            <a href="/employees/delete/<%= employee.employeeNumber %>">Delete</a>
+                            <a href="/employees/<%= employee.employeeNumber %>">View</a>
+                            <% if (locals.user && locals.user.accessRole === 'admin') { %>
+                            | <a href="/employees/edit/<%= employee.employeeNumber %>">Edit</a>
+                            | <a href="/employees/delete/<%= employee.employeeNumber %>">Delete</a>
+                            <% } %>
                         </td>
                     </tr>
                 <% }); %>

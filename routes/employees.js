@@ -3,6 +3,7 @@ var router = express.Router();
 
 const EmployeeService = require('../services/employeeService');
 const JobRoleService = require('../services/jobRoleService');
+const requireAdmin = require('../middleware/requireAdmin');
 const employeeService = new EmployeeService();
 const jobRoleService = new JobRoleService();
 
@@ -20,7 +21,7 @@ router.get('/add', (req, res) => {
 });
 
 // Add employee submit
-router.post('/add', (req, res) => {
+router.post('/add', requireAdmin, (req, res) => {
   const { name, address, salary, roleId } = req.body;
   const errors = [];
 
@@ -51,7 +52,7 @@ router.get('/edit/:employeeNumber', (req, res) => {
 });
 
 // Edit employee submit
-router.post('/edit/:employeeNumber', (req, res) => {
+router.post('/edit/:employeeNumber', requireAdmin, (req, res) => {
   const { name, address, salary, roleId } = req.body;
   const errors = [];
 
@@ -85,7 +86,7 @@ router.get('/delete/:employeeNumber', (req, res) => {
 });
 
 // Delete employee submit
-router.post('/delete/:employeeNumber', (req, res) => {
+router.post('/delete/:employeeNumber', requireAdmin, (req, res) => {
   employeeService.deleteEmployee(req.params.employeeNumber);
   res.redirect('/employees');
 });

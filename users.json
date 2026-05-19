@@ -4,13 +4,15 @@
     "name": "Test User",
     "email": "test@test.com",
     "role": "Software Engineer",
-    "password": "password123"
+    "password": "password123",
+    "accessRole": "user"
   },
   {
     "id": 2,
     "name": "Admin User",
     "email": "admin@kainos.com",
     "role": "",
-    "password": "admin123"
+    "password": "admin123",
+    "accessRole": "admin"
   }
 ]
