@@ -20,7 +20,7 @@
             <th>Level</th>
             <th>Capability</th>
             <th>Description</th>
-            <th>Action</th>
+            <th style="white-space: nowrap;">Action</th>
           </tr>
         </thead>
         <tbody>
@@ -30,8 +30,8 @@
               <td><%= role.level %></td>
               <td><%= role.capability %></td>
               <td><%= role.description %></td>
-              <td>
-                <a href="/job-roles/edit/<%= role.id %>">Edit</a>
+              <td style="white-space: nowrap;">
+                <a href="/job-roles/edit/<%= role.id %>">Edit</a> |
                 <a href="/job-roles/delete/<%= role.id %>">Delete</a>
               </td>
             </tr>
