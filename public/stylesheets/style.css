@@ -307,12 +307,18 @@ input[type="submit"]:hover {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  opacity: 0;
-  animation: videoFadeIn 0.6s ease 2s forwards;
 }
 
-@keyframes videoFadeIn {
-  to { opacity: 1; }
+.hero-video-cover {
+  position: absolute;
+  inset: 0;
+  background: url('/images/belfast-riverside.jpg') center center / cover no-repeat;
+  z-index: 2;
+  animation: coverFadeOut 0.8s ease 2s forwards;
+}
+
+@keyframes coverFadeOut {
+  to { opacity: 0; pointer-events: none; }
 }
 
 .hero-video-bg iframe {
@@ -329,7 +335,7 @@ input[type="submit"]:hover {
 
 .hero-content {
   position: relative;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   justify-content: center;
